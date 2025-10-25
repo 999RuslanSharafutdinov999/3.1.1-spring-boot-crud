@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit User</title>
+    <style>
+        .form-container {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            max-width: 500px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input {
+            padding: 10px;
+            width: 100%;
+            max-width: 300px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+        /* Стиль для ошибок */
+        .has-error {
+            border-color: #dc3545;
+            background-color: #fff5f5;
+        }
+        button {
+            padding: 12px 24px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .update-btn {
+            background-color: #007bff;
+            color: white;
+        }
+        .update-btn:hover {
+            background-color: #0056b3;
+        }
+        .cancel-btn {
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .cancel-btn:hover {
+            background-color: #545b62;
+        }
+        .error {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: block;
+        }
+        .field-error-container {
+            min-height: 20px;
+        }
+        .success-message {
+            color: #155724;
+            background-color: #d4edda;
+            padding: 12px 20px;
+            margin: 15px 0;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .form-header {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .input-hint {
+            color: #6c757d;
+            font-size: 12px;
+            margin-top: 3px;
+            font-style: italic;
+        }
+        .button-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<h1>Edit User</h1>
+
+<!-- положительные сообщения-->
+<div th:if="${successMessage != null}" th:text="${successMessage}" class="success-message">Success message will appear here</div>
+
+<div class="form-container">
+    <h2 class="form-header">Edit User Information</h2>
+
+    <form th:action="@{/updateUser}" method="post" th:object="${user}">
+        <!-- поле ID -->
+        <input type="hidden" name="id" th:value="${user.id}">
+
+        <!-- Поле Name -->
+        <div class="form-group">
+            <label for="name">First Name:</label>
+            <input type="text"
+                   id="name"
+                   th:field="*{name}"
+                   th:class="${#fields.hasErrors('name')} ? 'has-error' : ''"
+                   placeholder="Enter first name (letters only)"
+                   required
+                   pattern="[a-zA-Zа-яА-ЯёЁ\s\-]+"
+                   title="Only letters, spaces and hyphens are allowed">
+
+            <div class="field-error-container">
+                <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></span>
+            </div>
+            <div class="input-hint">
+                ✓ Only letters, spaces and hyphens allowed (2-50 characters)
+            </div>
+        </div>
+
+        <!-- Поле Lastname -->
+        <div class="form-group">
+            <label for="lastname">Last Name:</label>
+            <input type="text"
+                   id="lastname"
+                   th:field="*{lastname}"
+                   th:class="${#fields.hasErrors('lastname')} ? 'has-error' : ''"
+                   placeholder="Enter last name (letters only)"
+                   required
+                   pattern="[a-zA-Zа-яА-ЯёЁ\s\-]+"
+                   title="Only letters, spaces and hyphens are allowed">
+
+            <div class="field-error-container">
+                <span th:if="${#fields.hasErrors('lastname')}" th:errors="*{lastname}" class="error"></span>
+            </div>
+            <div class="input-hint">
+                ✓ Only letters, spaces and hyphens allowed (2-50 characters)
+            </div>
+        </div>
+
+        <!-- Поле Year of Registration -->
+        <div class="form-group">
+            <label for="yearOfRegistration">Registration Year:</label>
+            <input type="number"
+                   id="yearOfRegistration"
+                   th:field="*{yearOfRegistration}"
+                   th:class="${#fields.hasErrors('yearOfRegistration')} ? 'has-error' : ''"
+                   placeholder="Enter year between 2000 and 2025"
+                   min="2000"
+                   max="2025"
+                   step="1"
+                   required
+                   title="Year must be between 2000 and 2025">
+
+            <div class="field-error-container">
+                <span th:if="${#fields.hasErrors('yearOfRegistration')}" th:errors="*{yearOfRegistration}" class="error"></span>
+            </div>
+            <div class="input-hint">
+                ✓ Must be a year between 2000 and 2025
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button type="submit" class="update-btn">Update User</button>
+            <a th:href="@{/users}">
+                <button type="button" class="cancel-btn">Cancel</button>
+            </a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
